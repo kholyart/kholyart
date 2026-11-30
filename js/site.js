@@ -281,7 +281,7 @@
     if (!MO || !frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
     var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
-      .filter(Boolean).map(function (w) { return { id: w.id, title: w.title, alt: w.title + "، " + w.images[0].cap, src: small && w.tall ? w.tall : w.images[0].src }; });
+      .filter(Boolean).filter(function (w) { return !small || w.tall; }).map(function (w) { return { id: w.id, title: w.title, alt: w.title + "، " + w.images[0].cap, src: small && w.tall ? w.tall : w.images[0].src }; });
     if (slides.length < 2) return;
     var so = frame.querySelector("source"); if (so) so.parentNode.removeChild(so);
     img.src = slides[0].src;
