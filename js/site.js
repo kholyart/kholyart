@@ -120,9 +120,13 @@
   });
   /* ---------- behaviours (delegated, so they work for both views) ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-rail],[data-src],[data-go],[data-play],[data-vplay],.dots button,#pill-explore,#pill-name");
+    var t = e.target.closest("[data-step],[data-rail],[data-src],[data-go],[data-play],[data-vplay],.dots button,#pill-explore,#pill-name");
     if (!t) { closeMenu(); return; }
-    if (t.hasAttribute("data-rail")) {
+    if (t.hasAttribute("data-step")) {
+      var sr = t.closest("section").querySelector(".rail"), n = sr.children.length;
+      sr._paused = true; if (sr._sync) sr._sync();
+      showSlide(sr, (curIndex(sr) + Number(t.getAttribute("data-step")) + n) % n);
+    } else if (t.hasAttribute("data-rail")) {
       var rail = t.closest("section").querySelector(".rail");
       var dir = getComputedStyle(rail).direction === "rtl" ? -1 : 1;
       rail.scrollBy({ left: dir * Number(t.getAttribute("data-rail")) * rail.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
@@ -164,6 +168,11 @@
     root.querySelectorAll(".rail[data-auto]").forEach(function (rail) {
       if (rail._sync) return;
       var ctl = rail.parentNode.querySelector(".dots"), dots = ctl.querySelectorAll("button"), btn = rail.parentNode.querySelector("[data-play]");
+      var box = ctl.parentNode;
+      if (!box.querySelector("[data-step]")) {
+        box.insertAdjacentHTML("afterbegin", '<button type="button" data-step="-1" aria-label="السابق">' + CH(1) + "</button>");
+        ctl.insertAdjacentHTML("afterend", '<button type="button" data-step="1" aria-label="التالي">' + CH(-1) + "</button>");
+      }
       var cur = 0, vis = false, tick = false;
       function mark() {
         dots.forEach(function (d, n) { if (n === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
