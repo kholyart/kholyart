@@ -19,7 +19,7 @@
   }
   function photoBtn() { return '<button type="button" class="btn btn--photo" data-photo>' + D.camIcon + "<span>أرسل صورة المكان</span></button>"; }
   function card(w) {
-    return '<a class="wk" href="#work-' + w.id + '"><img src="' + w.images[0].src + '" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span><span class="wk__t">' + esc(w.title) + '</span><br><span class="wk__s">' + esc(w.type) + "</span></span></a>";
+    return '<a class="wk" href="#work-' + w.id + '"><img src="' + cardSrc(w) + '" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span><span class="wk__t">' + esc(w.title) + '</span><br><span class="wk__s">' + esc(w.type) + "</span></span></a>";
   }
   function railNav() {
     return '<div class="railnav wrap"><button type="button" data-rail="-1" aria-label="السابق">' + CH(1) + '</button><button type="button" data-rail="1" aria-label="التالي">' + CH(-1) + "</button></div>";
@@ -41,7 +41,7 @@
     h += '<section class="hero wrap" data-sec="top" data-label="' + esc(w.title) + '">' +
       '<div class="hero__text"><a class="more back" href="#home">كل الأعمال</a><p class="hero__name">' + esc(w.type) + '</p><h1 class="claim">' + esc(w.title) + '</h1><p class="lead">' + esc(w.desc) + "</p></div>" +
       '<figure class="hero__media"><div class="hero__frame"><picture>' + (w.tall ? '<source media="(max-width:40rem)" srcset="' + w.tall + '">' : "") +
-      '<img' + (w.images[0].role === "alone" ? ' class="is-whole"' : "") + ' src="' + w.images[0].src + '" width="1024" height="1024" alt="' + esc(w.title) + "، " + esc(w.images[0].cap) + '" decoding="async"></picture></div>' +
+      (heroWide(w) ? '<source media="(min-width:40.01rem)" srcset="' + heroWide(w) + '">' : "") + '<img' + (w.images[0].role === "alone" ? ' class="is-whole"' : "") + ' src="' + w.images[0].src + '" width="1024" height="1024" alt="' + esc(w.title) + "، " + esc(w.images[0].cap) + '" decoding="async"></picture></div>' +
       '<div class="ask">' + photoBtn() + waBtn("واتساب", ask, "btn--wa") + "</div></figure></section>";
 
     if (w.video) {
@@ -51,7 +51,7 @@
     if (w.images.length > 2) {
       h += '<section class="sec band" data-sec="look" data-label="صور العمل"><div class="wrap rowhead"><h2 class="title">صور العمل</h2></div>' +
         '<div class="rail" data-auto>' + w.images.map(function (i) {
-          return '<figure class="hl"><figcaption class="hl__t">' + esc(i.cap) + '</figcaption><img src="' + i.src + '" width="1024" height="1024" alt="" loading="lazy" decoding="async"></figure>';
+          return '<figure class="hl"><figcaption class="hl__t">' + esc(i.cap) + '</figcaption><img src="' + i.src + '" width="' + (i.w || 1024) + '" height="' + (i.h || 1024) + '" alt="" loading="lazy" decoding="async"></figure>';
         }).join("") + "</div>" + hlCtl(w.images.length) + "</section>";
     }
     if (w.choice) {
@@ -152,6 +152,9 @@
     var el = current().querySelector('[data-sec="' + sec + '"]');
     if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
+  function ratio(i) { return i.w && i.h ? i.w / i.h : 1; }
+  function heroWide(w) { var f = w.images[0]; if (ratio(f) > 1.3) return ""; var x = w.images.filter(function (i) { return (i.role === "hero" || i.role === "scene") && ratio(i) > 1.3; })[0]; return x ? x.src : ""; }
+  function cardSrc(w) { var f = w.images[0]; if (Math.abs(ratio(f) - 1) < .06) return f.src; var x = w.images.filter(function (i) { return (i.role === "hero" || i.role === "scene") && Math.abs(ratio(i) - 1) < .06; })[0]; return (x || f).src; }
   function showSlide(rail, i) {
     var c = rail.children[i]; if (!c) return;
     var dir = getComputedStyle(rail).direction === "rtl" ? -1 : 1;

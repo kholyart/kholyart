@@ -393,3 +393,10 @@ sup{font-size:.6em;line-height:0}
 
 .hl picture{display:block}
 [dir="ltr"] .hl__ctl [data-step] svg{transform:scaleX(-1)}
+[data-sec="look"] .rail{align-items:flex-start}
+[data-sec="look"] .hl{inline-size:auto}
+[data-sec="look"] .hl__t{inline-size:0;min-inline-size:100%;box-sizing:border-box}
+[data-sec="look"] .hl img{block-size:min(32rem,62vh);inline-size:auto;max-inline-size:84vw;aspect-ratio:auto;object-fit:contain}
+@media (max-width:40rem){[data-sec="look"] .hl img{inline-size:84vw;block-size:auto;max-block-size:72svh}}
+@media (min-width:40.01rem){[data-sec="look"] .hl__t{min-block-size:5.75rem;display:grid;place-items:center}}
+.feat picture{display:block}
