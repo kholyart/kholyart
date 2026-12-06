@@ -154,7 +154,7 @@
   }
   function ratio(i) { return i.w && i.h ? i.w / i.h : 1; }
   function heroWide(w) { var f = w.images[0]; if (ratio(f) > 1.3) return ""; var x = w.images.filter(function (i) { return (i.role === "hero" || i.role === "scene") && ratio(i) > 1.3; })[0]; return x ? x.src : ""; }
-  function cardSrc(w) { var f = w.images[0]; if (Math.abs(ratio(f) - 1) < .06) return f.src; var x = w.images.filter(function (i) { return (i.role === "hero" || i.role === "scene") && Math.abs(ratio(i) - 1) < .06; })[0]; return (x || f).src; }
+  function cardSrc(w) { if (w.card) return w.card; var f = w.images[0]; if (Math.abs(ratio(f) - 1) < .06) return f.src; var x = w.images.filter(function (i) { return (i.role === "hero" || i.role === "scene") && Math.abs(ratio(i) - 1) < .06; })[0]; return (x || f).src; }
   function showSlide(rail, i) {
     var c = rail.children[i]; if (!c) return;
     var dir = getComputedStyle(rail).direction === "rtl" ? -1 : 1;

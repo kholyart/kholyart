@@ -266,6 +266,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shot img{inline-size:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r);background:var(--band)}
 .shot figcaption strong{font-weight:600}
 
+.revmore{margin-block-start:1.5rem;border-block:1px solid var(--line)}
+.revmore summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem;font-weight:600;cursor:pointer;list-style:none}
+.revmore summary::-webkit-details-marker{display:none}
+.revmore summary::after{content:"";flex:none;inline-size:.65rem;block-size:.65rem;border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg);margin-inline:.5rem;transition:transform .2s}
+.revmore[open] summary::after{transform:rotate(-135deg)}
+.revmore__grid{columns:3 16rem;column-gap:1rem;padding-block-end:1.5rem}
+.revmore__grid img{inline-size:100%;block-size:auto;margin-block-end:1rem;border-radius:var(--r);break-inside:avoid;background:#fff}
+
 /* faq */
 .faq{inline-size:min(100%,52rem);margin-inline:auto;border-block-start:1px solid var(--line)}
 .faq details{border-block-end:1px solid var(--line)}
