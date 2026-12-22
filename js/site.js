@@ -297,10 +297,9 @@
     var LINE = "أدخل كل بيت بيقدّر الفن";
     var slides = [
       { src: "img/peacock-1.webp", tall: "img/peacock-tall.webp", alt: "لوحة الطاووسين داخل بانوه بإضاءة مخفية" },
-      { src: "img/nema-10.webp", alt: "تفصيلة سينمائية للحروف والزجاج والفواصل" },
       { src: "img/whitepeacock-7.webp", alt: "بداية الرصّ فوق الرسمة" },
-      { src: "img/greatwave-1.webp", tall: "img/greatwave-tall.webp", alt: "جدارية الموجة" },
-      { src: "img/greatwave-10.webp", alt: "عبدالرحمن بجوار الجدارية" }
+      { src: "img/nema-10.webp", alt: "تفصيلة سينمائية للحروف والزجاج والفواصل" },
+      { src: "img/bluepeacock-1.webp", tall: "img/bluepeacock-tall.webp", alt: "جدارية الطاووس الأزرق" }
     ].map(function (x) { return { src: small && x.tall ? x.tall : x.src, line: LINE, alt: x.alt }; });
     var line = document.createElement("p"); line.className = "hero__line"; line.textContent = slides[0].line; frame.appendChild(line);
     img.alt = slides[0].alt;
