@@ -290,11 +290,15 @@
 
   /* ---------- home hero: the main picture changes from work to work, laid tile by tile ---------- */
   function heroShow(frame) {
-    if (!MO || !frame || frame._show) return; frame._show = 1;
+    if (!frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
     var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
       .filter(Boolean).filter(function (w) { return !small || w.tall; }).map(function (w) { return { id: w.id, title: w.title, alt: w.title + "، " + w.images[0].cap, src: small && w.tall ? w.tall : w.images[0].src }; });
-    if (slides.length < 2) return;
+    /* without motion the first picture stays, still with its name written on it */
+    if (!MO || slides.length < 2) {
+      if (slides.length) { var c0 = document.createElement("a"); c0.className = "hero__chip more"; c0.href = "#work-" + slides[0].id; c0.textContent = slides[0].title; frame.appendChild(c0); }
+      return;
+    }
     var so = frame.querySelector("source"); if (so) so.parentNode.removeChild(so);
     img.src = slides[0].src;
     function warm(i) { var p = new Image(); p.decoding = "async"; p.src = slides[i % slides.length].src; }
