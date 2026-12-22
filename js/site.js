@@ -292,15 +292,16 @@
   function heroShow(frame) {
     if (!frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
-    /* the opening pictures: strong shots of the work and the workshop, each with one line of the artist's view written on it (bottom right).
+    /* the opening pictures: strong shots of the work and the workshop; the artist's own sentence stays written on them (bottom right).
        the title above them stays the brand's, not a single work's */
+    var LINE = "أدخل كل بيت بيقدّر الفن";
     var slides = [
-      { src: "img/peacock-1.webp", tall: "img/peacock-tall.webp", line: "كل جدار يحتمل لوحة." },
-      { src: "img/nema-10.webp", line: "اللون من الزجاج نفسه، لا من الطلاء." },
-      { src: "img/whitepeacock-7.webp", line: "من رسمة على الورق إلى جدار في بيتك." },
-      { src: "img/greatwave-1.webp", tall: "img/greatwave-tall.webp", line: "قطعة واحدة، على مقاس مكانها." },
-      { src: "img/greatwave-10.webp", line: "أتيليه في القاهرة، منذ 2007." }
-    ].map(function (x) { return { src: small && x.tall ? x.tall : x.src, line: x.line, alt: x.line }; });
+      { src: "img/peacock-1.webp", tall: "img/peacock-tall.webp", alt: "لوحة الطاووسين داخل بانوه بإضاءة مخفية" },
+      { src: "img/nema-10.webp", alt: "تفصيلة سينمائية للحروف والزجاج والفواصل" },
+      { src: "img/whitepeacock-7.webp", alt: "بداية الرصّ فوق الرسمة" },
+      { src: "img/greatwave-1.webp", tall: "img/greatwave-tall.webp", alt: "جدارية الموجة" },
+      { src: "img/greatwave-10.webp", alt: "عبدالرحمن بجوار الجدارية" }
+    ].map(function (x) { return { src: small && x.tall ? x.tall : x.src, line: LINE, alt: x.alt }; });
     var line = document.createElement("p"); line.className = "hero__line"; line.textContent = slides[0].line; frame.appendChild(line);
     img.alt = slides[0].alt;
     /* without motion the first picture stays, still with its line written on it */
@@ -317,7 +318,7 @@
     function next(force) {
       if (busy || held) return;
       if (!force && (paused || !vis || document.hidden || home.hidden)) { schedule(); return; }
-      var n = (cur + 1) % slides.length; busy = true; chip.classList.add("is-out");
+      var n = (cur + 1) % slides.length; busy = true;
       var sw = window.KM3D && window.KM3D.ok ? window.KM3D.swap : tileSwap;
       sw(frame, img, slides[n].src, window.KM3D && window.KM3D.ok ? 1150 : 1000, n + 3 * ((Math.random() * 1000) | 0), function () {
         cur = n; busy = false; img.alt = slides[n].alt; chip.textContent = slides[n].line; chip.classList.remove("is-out"); schedule(); warm(n + 1);
