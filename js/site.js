@@ -296,7 +296,7 @@
        the artist's own sentence stays written on them (bottom right), and the title above stays the brand's */
     var LINE = "أدخل كل بيت بيقدّر الفن";
     /* wide pictures prepared for the full-width opening; a work without one keeps its first picture */
-    var WIDE = { peacock: "img/hero-peacock-L.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/hero-pool-L.webp", bluepeacock: "img/hero-bluepeacock-L.webp", calligraphy: "img/hero-calligraphy-L.webp" }, TALL = { peacock: "img/hero-peacock-P.webp", greatwave: "img/hero-greatwave-P.webp", pool: "img/hero-pool-P.webp", bluepeacock: "img/hero-bluepeacock-P.webp", calligraphy: "img/hero-calligraphy-P.webp" };
+    var WIDE = { peacock: "img/hero-peacock-L.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/hero-pool-L-v2.webp", bluepeacock: "img/hero-bluepeacock-L.webp", calligraphy: "img/hero-calligraphy-L.webp" }, TALL = { peacock: "img/hero-peacock-P.webp", greatwave: "img/hero-greatwave-P.webp", pool: "img/hero-pool-P-v2.webp", bluepeacock: "img/hero-bluepeacock-P.webp", calligraphy: "img/hero-calligraphy-P.webp" };
     var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
       .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, line: LINE, alt: w.title + "، تصوّر في المكان" }; });
     if (!slides.length) return;
