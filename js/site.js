@@ -292,11 +292,13 @@
   function heroShow(frame) {
     if (!frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
-    /* the opening pictures are the same five works as before, in the same order (upright versions on phones);
+    /* the opening pictures are five works (upright versions on phones);
        the artist's own sentence stays written on them (bottom right), and the title above stays the brand's */
     var LINE = "أدخل كل بيت بيقدّر الفن";
-    var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
-      .filter(Boolean).filter(function (w) { return !small || w.tall; }).map(function (w) { return { src: small && w.tall ? w.tall : w.images[0].src, line: LINE, alt: w.title + "، " + w.images[0].cap }; });
+    /* wide pictures prepared for the full-width opening; a work without one keeps its first picture */
+    var WIDE = { peacock: "img/hero-peacock-L.webp" }, TALL = { bigpool: "img/bigpool-3.webp" };
+    var slides = ["peacock", "greatwave", "bigpool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
+      .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, line: LINE, alt: w.title + "، " + w.images[0].cap }; });
     if (!slides.length) return;
     var line = document.createElement("p"); line.className = "hero__line"; line.textContent = slides[0].line; frame.appendChild(line);
     img.alt = slides[0].alt;
