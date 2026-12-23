@@ -296,8 +296,8 @@
        the artist's own sentence stays written on them (bottom right), and the title above stays the brand's */
     var LINE = "أدخل كل بيت بيقدّر الفن";
     /* wide pictures prepared for the full-width opening; a work without one keeps its first picture */
-    var WIDE = { peacock: "img/hero-peacock-L.webp" }, TALL = { bigpool: "img/bigpool-3.webp" };
-    var slides = ["peacock", "greatwave", "bigpool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
+    var WIDE = { peacock: "img/hero-peacock-L.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/pool-6.webp" }, TALL = { peacock: "img/hero-peacock-P.webp", pool: "img/pool-6.webp" };
+    var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
       .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, line: LINE, alt: w.title + "، " + w.images[0].cap }; });
     if (!slides.length) return;
     var line = document.createElement("p"); line.className = "hero__line"; line.textContent = slides[0].line; frame.appendChild(line);
