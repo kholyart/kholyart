@@ -32,74 +32,65 @@
   function byRole(w, roles) { return w.images.filter(function (i) { return roles.indexOf(i.role) > -1; }); }
 
   /* ---------- work page ---------- */
+  /* pictures in rows of equal height, each at its own proportions: nothing cut, nothing shown twice */
+  function rows(list, title) {
+    var out = [], q = list.slice();
+    while (q.length) {
+      var a = q.shift(), r = [a];
+      if (ratio(a) < 2 && q.length) { var k = 0; while (k < q.length && ratio(q[k]) >= 2) k++; if (k < q.length) r.push(q.splice(k, 1)[0]); }
+      if (r.length === 2 && q.length === 1 && ratio(r[0]) + ratio(r[1]) + ratio(q[0]) < 3.4) r.push(q.shift());
+      out.push(r);
+    }
+    return '<div class="rows">' + out.map(function (r) {
+      var sum = 0, low = 1e9; r.forEach(function (x) { sum += ratio(x); low = Math.min(low, x.h || 1024); });
+      return '<div class="row' + (r.length > 1 && sum <= 1.75 ? " row--keep" : "") + '" style="max-inline-size:min(100%,' + Math.round(sum * Math.min(low * 1.25, r.length > 1 ? 860 : 620)) + 'px)">' + r.map(function (x) {
+        return '<figure style="flex:' + ratio(x).toFixed(3) + ' 1 0"><img src="' + x.src + '" width="' + (x.w || 1024) + '" height="' + (x.h || 1024) + '" alt="' + esc(x.cap || title) + '" loading="lazy" decoding="async">' +
+          (x.cap && x.cap !== "من العمل" ? "<figcaption>" + esc(x.cap) + (x.role === "scene" || x.role === "hero" ? "<sup>1</sup>" : "") + "</figcaption>" : "") + "</figure>";
+      }).join("") + "</div>";
+    }).join("") + "</div>";
+  }
   function renderWork(w) {
-    var scenes = byRole(w, ["hero", "scene"]), close = byRole(w, ["alone", "detail"]), making = byRole(w, ["making"]), more = byRole(w, ["more"]);
+    var making = byRole(w, ["making"]), alone = byRole(w, ["alone"])[0], first = w.images[0];
     var cat = D.cats.filter(function (c) { return c.id === w.cat; })[0];
     var sibs = D.works.filter(function (x) { return x.cat === w.cat && x.id !== w.id; });
-    var ask = "مرحبًا، أودّ الاستفسار عن " + w.title;
-    var h = "";
-    h += '<section class="hero wrap" data-sec="top" data-label="' + esc(w.title) + '">' +
-      '<div class="hero__text"><a class="more back" href="#works">كل الأعمال</a><p class="hero__name">' + esc(w.type) + '</p><h1 class="claim">' + esc(w.title) + '</h1><p class="lead">' + esc(w.desc) + "</p></div>" +
-      '<figure class="hero__media"><div class="hero__frame"><picture>' + (w.tall ? '<source media="(max-width:40rem)" srcset="' + w.tall + '">' : "") +
-      (heroWide(w) ? '<source media="(min-width:40.01rem)" srcset="' + heroWide(w) + '">' : "") + '<img' + (w.images[0].role === "alone" ? ' class="is-whole"' : "") + ' src="' + w.images[0].src + '" width="1024" height="1024" alt="' + esc(w.title) + "، " + esc(w.images[0].cap) + '" decoding="async"></picture></div>' +
-      '<div class="ask">' + photoBtn() + waBtn("واتساب", ask, "btn--wa") + "</div></figure></section>";
-
+    var ask = "مرحبًا، أودّ الاستفسار عن " + w.title, wide = heroWide(w), big = w.images.filter(function (i) { return i.src === (wide || first.src); })[0];
+    var inset = ratio(big) < 1.3 || (big.w || 1024) < 1100;
+    var stages = making.slice(0, 3); if (alone) stages.push(alone); stages.push(first);
+    var film = making.length && stages.length >= 3;
+    var pics = [["scene", "hero"], ["alone"], ["detail"], ["more"]].reduce(function (a, r) { return a.concat(byRole(w, r)); }, []).concat(film ? making.slice(3) : making)
+      .filter(function (i) { return i !== big; });
+    var h = '<section class="hero wk-hero" data-sec="top" data-label="' + esc(w.title) + '"><div class="wrap"><a class="more back" href="#works-' + cat.id + '">' + esc(cat.name) + '</a><div class="wk-head">' +
+      '<div><h1 class="claim">' + esc(w.title) + '</h1><p class="lead">' + esc(w.desc) + '</p></div>' +
+      '<div class="wk-side"><dl class="facts">' + fact("النوع", esc(w.type)) + fact("الخامة", esc(w.material)) + fact("المقاس", esc(w.size)) +
+      (w.palette && w.palette.length ? fact("ألوان العمل", '<span class="pal__chips" aria-hidden="true">' + w.palette.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span>") : "") + "</dl>" +
+      '<div class="hero__btns">' + waBtn("راسلني على واتساب", ask) + photoBtn() + "</div></div></div></div>" +
+      '<figure class="hero__media' + (inset ? " wrap" : "") + '"><div class="hero__frame"><picture><img src="' + big.src + '" width="' + (big.w || 1024) + '" height="' + (big.h || 1024) + '" alt="' + esc(w.title) + "، " + esc(big.cap) + '" decoding="async"></picture></div></figure></section>';
     if (w.video) {
-      h += '<section class="sec band" data-sec="film" data-label="بالفيديو"><div class="wrap"><div class="sec__head"><h2 class="claim">بالفيديو</h2></div>' +
+      h += '<section class="sec band" data-sec="film" data-label="بالفيديو"><div class="wrap"><div class="hd"><h2 class="title">بالفيديو</h2></div>' +
         vidHTML(w.video, '<span class="small">' + esc(w.video.cap) + (w.video.note ? "<sup>1</sup>" : "") + ".</span>") + "</div></section>";
     }
-    if (w.images.length > 2) {
-      h += '<section class="sec band" data-sec="look" data-label="صور العمل"><div class="wrap rowhead"><h2 class="title">صور العمل</h2></div>' +
-        '<div class="rail" data-auto>' + w.images.map(function (i) {
-          return '<figure class="hl"><figcaption class="hl__t">' + esc(i.cap) + '</figcaption><img src="' + i.src + '" width="' + (i.w || 1024) + '" height="' + (i.h || 1024) + '" alt="" loading="lazy" decoding="async"></figure>';
-        }).join("") + "</div>" + hlCtl(w.images.length) + "</section>";
-    }
+    if (pics.length) h += '<section class="sec" data-sec="look" data-label="صور العمل"><div class="wrap"><div class="hd"><h2 class="title">صور العمل</h2></div>' + rows(pics, w.title) + "</div></section>";
     if (w.choice) {
       var ch = w.choice, c0 = ch.items[0];
-      h += '<section class="sec band" data-sec="choose" data-label="اختر التصميم"><div class="wrap"><div class="sec__head"><h2 class="claim">' + esc(ch.title) + '</h2><p class="lead">' + esc(ch.lead) + '<sup>1</sup></p></div>' +
+      h += '<section class="sec band" data-sec="choose" data-label="اختر التصميم"><div class="wrap"><div class="hd"><h2 class="title">' + esc(ch.title) + '</h2><p class="lead">' + esc(ch.lead) + '<sup>1</sup></p></div>' +
         '<div class="choose" data-choose><div class="choose__stage"><img class="choose__img" src="' + c0.src + '" width="1536" height="1024" alt="' + esc(w.title + "، " + c0.name) + '" decoding="async" loading="lazy"><img class="choose__img choose__next" src="' + c0.src + '" width="1536" height="1024" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>' +
         '<div class="choose__list" role="group" aria-label="التصميمات">' + ch.items.map(function (it, n) {
           return '<button type="button" class="choose__pick" aria-pressed="' + (n === 0) + '" data-pick="' + it.src + '" data-name="' + esc(it.name) + '"><img src="' + it.thumb + '" width="200" height="520" alt="" loading="lazy" decoding="async"><span>' + esc(it.name) + "</span></button>";
         }).join("") + "</div></div></div></section>";
     }
-    if (scenes.length > 1) {
-      h += '<section class="sec" data-sec="place" data-label="في المكان"><div class="wrap"><div class="sec__head"><h2 class="claim">في المكان</h2>' +
-        '<p class="lead">مشاهد توضّح <strong>حجم العمل وألوانه</strong><sup>1</sup>.</p></div>' +
-        '<div class="scene" data-viewer data-once><div class="vframe"><img class="viewer__img" src="' + scenes[0].src + '" width="1024" height="1024" alt="' + esc(scenes[0].cap) + '" loading="lazy" decoding="async"></div>' +
-        '<div class="scene__tabs">' + scenes.map(function (s, n) { return tab(s, n, "المشهد " + (["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"][n] || (n + 1))); }).join("") + '</div><p class="small viewer__cap">' + esc(scenes[0].cap) + "</p></div></div></section>";
-    }
-    if (close.length) {
-      h += '<section class="sec' + (scenes.length > 1 ? " band" : "") + '" data-sec="close" data-label="عن قرب"><div class="wrap"><div class="sec__head"><h2 class="claim">عن قرب</h2></div>' +
-        '<div class="viewer" data-viewer><div><div class="viewer__tabs">' + close.map(function (s, n) { return tab(s, n, s.role === "alone" ? "العمل كاملًا" : (close.filter(function (x) { return x.role === "detail"; }).length > 1 ? "تفصيلة " + (close.slice(0, n + 1).filter(function (x) { return x.role === "detail"; }).length) : "التفاصيل")); }).join("") + "</div>" +
-        (w.palette && w.palette.length ? '<div class="pal"><span class="small">ألوان العمل</span><span class="pal__chips" aria-hidden="true">' + w.palette.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span></div>" : "") +
-        '</div><div class="viewer__stage"><div class="vframe"><img class="viewer__img" src="' + close[0].src + '" width="1024" height="1024" alt="' + esc(close[0].cap) + '" loading="lazy" decoding="async"></div><p class="small viewer__cap">' + esc(close[0].cap) + "</p></div></div></div></section>";
-    }
-    if (making.length) {
-      var aloneImg = byRole(w, ["alone"])[0], stages = making.slice(0, 3);
-      if (aloneImg) stages.push(aloneImg);
-      stages.push(w.images[0]);
-      h += '<section class="sec" data-sec="making" data-label="من الورشة"><div class="wrap"><div class="sec__head"><h2 class="claim">من الورشة</h2>' +
-        '<p class="lead">من الرسمة على الورق إلى العمل في مكانه.</p></div>';
-      if (stages.length >= 3) {
-        h += '<div class="story" data-story data-work="' + w.id + '"><div class="grid">' + stages.map(function (s) {
+    if (film) {
+      h += '<section class="sec band" data-sec="making" data-label="من الورشة"><div class="wrap"><div class="hd"><h2 class="title">من الورشة</h2><p class="lead">من الرسمة على الورق إلى العمل في مكانه.</p></div>' +
+        '<div class="story" data-story data-work="' + w.id + '"><div class="grid">' + stages.map(function (s) {
           return '<figure class="shot" data-role="' + s.role + '"><img src="' + s.src + '" width="1024" height="1024" alt="" loading="lazy" decoding="async"><figcaption>' + (s.role === "hero" || s.role === "scene" ? "في مكانه<sup>1</sup>" : (s.role === "alone" ? "العمل كاملًا" : esc(s.cap))) + "</figcaption></figure>";
         }).join("") + "</div></div></div></section>";
-      } else {
-        h += '<div class="grid">' + making.map(function (s) { return '<figure class="shot"><img src="' + s.src + '" width="1024" height="1024" alt="" loading="lazy" decoding="async"><figcaption>' + esc(s.cap) + "</figcaption></figure>"; }).join("") + "</div></div></section>";
-      }
     }
-    if (more.length) {
-      h += '<section class="sec" data-sec="more" data-label="صور أخرى"><div class="wrap"><div class="rowhead"><h2 class="title">صور أخرى</h2></div><div class="grid">' +
-        more.map(function (s) { return '<figure class="shot"><img src="' + s.src + '" width="1024" height="1024" alt="' + esc(w.title) + '" loading="lazy" decoding="async"></figure>'; }).join("") + "</div></div></section>";
-    }
-    h += '<section class="sec band" data-sec="facts" data-label="بيانات العمل"><div class="wrap"><div class="rowhead"><h2 class="title">بيانات العمل</h2></div><div class="stats stats--words">' +
-      stat("النوع", w.type) + stat("الخامة", w.material) + stat("المقاس", w.size) + "</div></div></section>";
-    h += '<section class="sec" data-sec="ask" data-label="راسلني"><div class="wrap call"><h2 class="claim">لعمل مثله في مكانك</h2><p class="lead">أرسل صورة المكان ومقاسًا تقريبيًا على واتساب.</p>' + waBtn("راسلني على واتساب", ask) + "</div></section>";
     if (sibs.length) {
-      h += '<section class="sec band" data-sec="sibs" data-label="أعمال أخرى"><div class="wrap rowhead"><h2 class="title">' + esc("من " + cat.name) + '</h2><a class="more" href="#home">كل الأعمال</a></div><div class="rail">' + sibs.map(card).join("") + "</div>" + railNav() + "</section>";
+      h += '<section class="sec sibs" data-sec="sibs" data-label="أعمال أخرى"><div class="wrap"><div class="hd hd--row"><h2 class="title">' + esc("من " + cat.name) + '</h2><a class="more" href="#works">كل الأعمال</a></div><div class="gal__g">' + sibs.slice(0, 3).map(card).join("") + "</div></div></section>";
     }
+    h += '<section class="sec navy ask2" data-sec="ask" data-label="راسلني"><div class="wrap call"><h2 class="claim">لعمل مثله في مكانك</h2><p class="lead">أرسل صورة المكان ومقاسًا تقريبيًا على واتساب.</p><div class="call__btns">' + waBtn("راسلني على واتساب", ask, "btn--light") + photoBtn().replace("btn--photo", "btn--photo btn--onnavy") + "</div></div></section>";
     work.innerHTML = h;
   }
+  function fact(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + v + "</dd></div>"; }
   function stat(k, v) { return '<div class="stat"><span class="stat__k">' + esc(k) + '</span><span class="stat__v">' + esc(v) + "</span></div>"; }
   function tab(s, n, label) { return '<button type="button" class="tab" aria-pressed="' + (n === 0) + '" data-src="' + s.src + '" data-cap="' + esc(s.cap) + '">' + esc(label) + "</button>"; }
   function hlCtl(n) {

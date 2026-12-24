@@ -613,3 +613,33 @@ html[dir="ltr"] .menu__top > .top__brand{order:0}
 .quotes{align-items:flex-start}
 .foot ul:not(.social) a{flex-wrap:wrap;column-gap:.4em}
 .foot bdi,.foot [dir="ltr"]{white-space:nowrap}
+
+/* ---------- work page ---------- */
+.wk-hero{padding-block:clamp(1rem,2vw,1.75rem) 0;text-align:start}
+.wk-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end;padding-block:.75rem clamp(1.75rem,3.2vw,3rem)}
+.wk-head .claim{font-size:clamp(2.25rem,1.2rem + 3.4vw,3.75rem);line-height:1.3}
+.wk-head .lead{margin:.75rem 0 0;font-size:1.125rem}
+.wk-side{display:grid;gap:1.5rem}
+.facts{margin:0;border-block-start:1px solid var(--line)}
+.facts > div{display:grid;grid-template-columns:7rem 1fr;align-items:center;padding-block:.5rem;border-block-end:1px solid var(--line)}
+.facts dt{color:var(--ink-2);font-size:var(--t-small)}.facts dd{margin:0;font-weight:600}
+.wk-side .hero__btns{gap:.75rem}
+#view-work .hero__media{padding-block-end:0;max-inline-size:none;inline-size:100%}
+#view-work .hero__media.wrap{max-inline-size:var(--w);box-sizing:border-box}
+#view-work .hero__media img{aspect-ratio:auto;block-size:auto;max-block-size:86svh;object-fit:cover}
+.rows{display:grid;gap:clamp(1.5rem,3vw,2.5rem)}
+.row{display:flex;align-items:flex-start;gap:clamp(1rem,2vw,1.75rem);inline-size:100%}
+.rows .row:nth-child(even){margin-inline-start:auto}
+.row figure{margin:0;min-inline-size:0}
+.row img{display:block;inline-size:100%;block-size:auto;background:var(--band)}
+.row figcaption{margin-block-start:.625rem;color:var(--ink-2);font-size:var(--t-small);line-height:1.6}
+.hd--row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.sibs .wk{inline-size:auto;align-content:start}
+@media (max-width:52rem){.wk-head{grid-template-columns:1fr}}
+@media (max-width:40rem){
+  #view-work .hero__media.wrap{padding-inline:0}
+  .row{gap:.75rem}.row:not(.row--keep){flex-direction:column;gap:1.5rem}.row:not(.row--keep) figure{flex:none !important;inline-size:100%}
+  .wk-side .btn{inline-size:100%}
+  .sibs .gal__g{grid-template-columns:1fr 1fr}.sibs .wk:nth-child(3){display:none}
+}
+@media (max-width:40rem){.wk-side .btn--photo{display:none}}
