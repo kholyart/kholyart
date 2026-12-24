@@ -39,7 +39,7 @@
     var ask = "مرحبًا، أودّ الاستفسار عن " + w.title;
     var h = "";
     h += '<section class="hero wrap" data-sec="top" data-label="' + esc(w.title) + '">' +
-      '<div class="hero__text"><a class="more back" href="#home">كل الأعمال</a><p class="hero__name">' + esc(w.type) + '</p><h1 class="claim">' + esc(w.title) + '</h1><p class="lead">' + esc(w.desc) + "</p></div>" +
+      '<div class="hero__text"><a class="more back" href="#works">كل الأعمال</a><p class="hero__name">' + esc(w.type) + '</p><h1 class="claim">' + esc(w.title) + '</h1><p class="lead">' + esc(w.desc) + "</p></div>" +
       '<figure class="hero__media"><div class="hero__frame"><picture>' + (w.tall ? '<source media="(max-width:40rem)" srcset="' + w.tall + '">' : "") +
       (heroWide(w) ? '<source media="(min-width:40.01rem)" srcset="' + heroWide(w) + '">' : "") + '<img' + (w.images[0].role === "alone" ? ' class="is-whole"' : "") + ' src="' + w.images[0].src + '" width="1024" height="1024" alt="' + esc(w.title) + "، " + esc(w.images[0].cap) + '" decoding="async"></picture></div>' +
       '<div class="ask">' + photoBtn() + waBtn("واتساب", ask, "btn--wa") + "</div></figure></section>";
@@ -293,10 +293,8 @@
     if (!frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
     /* the opening pictures are five works (upright versions on phones); the artist's sentence is the page title above them */
-    /* wide pictures prepared for the full-width opening; a work without one keeps its first picture */
-    var WIDE = { peacock: "img/hero-peacock-L-v5.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/hero-pool-L-v2.webp", bluepeacock: "img/hero-bluepeacock-L.webp", calligraphy: "img/hero-calligraphy-L.webp" }, TALL = { peacock: "img/hero-peacock-P-v3.webp", greatwave: "img/hero-greatwave-P.webp", pool: "img/hero-pool-P-v2.webp", bluepeacock: "img/hero-bluepeacock-P.webp", calligraphy: "img/hero-calligraphy-P.webp" };
     var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
-      .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, alt: w.title + (small && w.id === "peacock" ? "، تفصيلة من العمل نفسه" : "، تصوّر في المكان") }; });
+      .filter(Boolean).map(function (w) { return { src: small ? w.tall || w.images[0].src : w.images[0].src, alt: w.title + "، تصوّر في المكان" }; });
     if (!slides.length) return;
     img.alt = slides[0].alt;
     /* without motion the first picture stays, still */
@@ -563,14 +561,35 @@
   /* ---------- router: #home or #work-id ---------- */
   var lastImg = null, firstRoute = true, homeY = 0;
   document.addEventListener("click", function (e) { var a = e.target.closest('a[href^="#work-"]'); lastImg = a ? (a.querySelector("img") || (a.classList.contains("hero__chip") ? a.parentNode.querySelector("img") : null)) : null; }, true);
+  /* ---------- all work: one page, filtered by section ---------- */
+  var inGal = false, galY = 0;
+  function renderGallery(cat) {
+    var n = function (id) { return D.works.filter(function (x) { return !id || x.cat === id; }).length; };
+    work.innerHTML = '<section class="sec gal" data-sec="top" data-label="الأعمال"><div class="wrap"><div class="hd"><h1 class="claim">الأعمال</h1></div>' +
+      '<div class="gal__f" role="group" aria-label="تصفية الأعمال">' + [{ id: "", name: "الكل" }].concat(D.cats).map(function (c) {
+        return '<a href="#works' + (c.id ? "-" + c.id : "") + '"' + (c.id === cat ? ' aria-current="true"' : "") + "><span>" + esc(c.name) + "</span><sup>" + n(c.id) + "</sup></a>"; }).join("") + "</div>" +
+      '<div class="gal__g">' + D.works.filter(function (x) { return !cat || x.cat === cat; }).map(card).join("") + "</div></div></section>";
+    var on = work.querySelector(".gal__f [aria-current]"), box = on.parentNode;
+    var d = on.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollLeft += d.left + d.width / 2 - b.left - b.width / 2;
+  }
+  document.querySelectorAll("[data-count]").forEach(function (e) { e.textContent = D.works.filter(function (x) { return x.cat === e.getAttribute("data-count"); }).length; });
+  (function () {
+    var m = document.getElementById("menu");
+    document.getElementById("menu-open").onclick = function () { m.showModal(); };
+    m.addEventListener("click", function (e) { if (e.target.closest("a,.menu__x")) m.close(); });
+  })();
+
   function route() {
+    var g = /^#works(?:-([a-z]+))?$/.exec(location.hash), wasGal = inGal; inGal = !!g;
     var m = /^#work-([a-z0-9]+)$/.exec(location.hash), w = m && D.works.filter(function (x) { return x.id === m[1]; })[0];
+    if (wasGal && w) galY = window.scrollY;
     var wasHome = work.hidden, img = lastImg && document.contains(lastImg) ? lastImg : null; lastImg = null;
-    if (wasHome && w && !firstRoute) homeY = window.scrollY;
+    if (wasHome && (w || g) && !firstRoute) homeY = window.scrollY;
     function render(morph) {
       if (w) { renderWork(w); home.hidden = true; work.hidden = false; document.title = w.title + " | KHOLY ART"; }
+      else if (g) { renderGallery(g[1] || ""); home.hidden = true; work.hidden = false; document.title = "الأعمال | KHOLY ART"; }
       else { work.hidden = true; work.innerHTML = ""; home.hidden = false; document.title = HOME_TITLE; }
-      buildMenu(); closeMenu(); window.scrollTo({ top: w || wasHome ? 0 : homeY, left: 0, behavior: "instant" }); onScroll();
+      buildMenu(); closeMenu(); window.scrollTo({ top: w ? 0 : g ? (wasGal ? Math.min(window.scrollY, 200) : wasHome ? 0 : galY) : wasHome ? 0 : homeY, left: 0, behavior: "instant" }); onScroll();
       if (w) { markReveals(work); setupAuto(work); setupVideos(work); setupStory(work); playOnce(work); if (!morph) assemble(work.querySelector(".hero__frame")); }
     }
     if (firstRoute || !MO || !document.startViewTransition) { firstRoute = false; render(false); return; }
