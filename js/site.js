@@ -292,23 +292,19 @@
   function heroShow(frame) {
     if (!frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
-    /* the opening pictures are five works (upright versions on phones);
-       the artist's own sentence stays written on them (bottom right), and the title above stays the brand's */
-    var LINE = "أدخل كل بيت بيقدّر الفن";
+    /* the opening pictures are five works (upright versions on phones); the artist's sentence is the page title above them */
     /* wide pictures prepared for the full-width opening; a work without one keeps its first picture */
     var WIDE = { peacock: "img/hero-peacock-L.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/hero-pool-L-v2.webp", bluepeacock: "img/hero-bluepeacock-L.webp", calligraphy: "img/hero-calligraphy-L.webp" }, TALL = { peacock: "img/hero-peacock-P.webp", greatwave: "img/hero-greatwave-P.webp", pool: "img/hero-pool-P-v2.webp", bluepeacock: "img/hero-bluepeacock-P.webp", calligraphy: "img/hero-calligraphy-P.webp" };
     var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
-      .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, line: LINE, alt: w.title + "، تصوّر في المكان" }; });
+      .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, alt: w.title + "، تصوّر في المكان" }; });
     if (!slides.length) return;
-    var line = document.createElement("p"); line.className = "hero__line"; line.textContent = slides[0].line; frame.appendChild(line);
     img.alt = slides[0].alt;
-    /* without motion the first picture stays, still with its line written on it */
+    /* without motion the first picture stays, still */
     if (!MO) { var s0 = frame.querySelector("source"); if (s0) s0.parentNode.removeChild(s0); img.src = slides[0].src; return; }
     var so = frame.querySelector("source"); if (so) so.parentNode.removeChild(so);
     img.src = slides[0].src;
     function warm(i) { var p = new Image(); p.decoding = "async"; p.src = slides[i % slides.length].src; }
     warm(1);
-    var chip = line;
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "hero__pause"; btn.setAttribute("aria-label", "أوقف تبديل الصور"); btn.innerHTML = ICO_PAUSE;
     frame.appendChild(btn);
     var cur = 0, paused = false, vis = true, busy = false, timer = null;
@@ -319,7 +315,7 @@
       var n = (cur + 1) % slides.length; busy = true;
       var sw = window.KM3D && window.KM3D.ok ? window.KM3D.swap : tileSwap;
       sw(frame, img, slides[n].src, window.KM3D && window.KM3D.ok ? 1150 : 1000, n + 3 * ((Math.random() * 1000) | 0), function () {
-        cur = n; busy = false; img.alt = slides[n].alt; chip.textContent = slides[n].line; chip.classList.remove("is-out"); schedule(); warm(n + 1);
+        cur = n; busy = false; img.alt = slides[n].alt; schedule(); warm(n + 1);
       });
     }
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.35 }).observe(frame);

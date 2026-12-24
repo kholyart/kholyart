@@ -426,15 +426,10 @@ html[dir="rtl"] .top{flex-direction:row-reverse}
 html[dir="rtl"] .top__nav .btn{order:-2}
 html[dir="rtl"] .top__nav .lang{order:-1}
 
-/* opening picture (22 Dec 2026, Saraa's notes): it takes the full width of the screen, edge to edge, and each picture carries one line written on it at the bottom right */
+/* opening picture (22 Dec 2026, Saraa's notes): it takes the full width of the screen, edge to edge */
 #view-home .hero{padding-inline:0;max-inline-size:none}
 #view-home .hero__text{padding-inline:1.25rem}
 #view-home .hero__media{inline-size:100%;max-inline-size:none;margin-inline:0}
 #view-home .hero__frame{border-radius:0}
 #view-home .hero__media img{aspect-ratio:5/2;block-size:auto}
 @media (max-width:40rem){#view-home .hero__media img{aspect-ratio:4/5}}
-#view-home .hero__frame::after{content:"";position:absolute;inset:auto 0 0 0;block-size:45%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(21,25,26,.62),rgba(21,25,26,0))}
-.hero__line{position:absolute;z-index:4;margin:0;right:clamp(1.25rem,5vw,4.5rem);left:auto;inset-block-end:clamp(2.5rem,5vw,4rem);max-inline-size:min(32rem,calc(100% - 2.5rem));color:#fff;font-weight:600;font-size:clamp(1.375rem,3vw,2.5rem);line-height:1.35;text-align:right;text-shadow:0 1px 12px rgba(0,0,0,.25);transition:opacity .35s var(--e-ui),transform .35s var(--e-out)}
-html[dir="ltr"] .hero__line{text-align:right}
-.hero__line.is-out{opacity:0;transform:translateY(.5rem)}
-@media (max-width:40rem){.hero__line{inset-block-end:3.25rem}}
