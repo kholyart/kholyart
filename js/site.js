@@ -283,9 +283,9 @@
   function heroShow(frame) {
     if (!frame || frame._show) return; frame._show = 1;
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
-    /* the opening pictures are five works (upright versions on phones); the artist's sentence is the page title above them */
-    var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
-      .filter(Boolean).map(function (w) { return { src: small ? w.tall || w.images[0].src : w.images[0].src, alt: w.title + "، تصوّر في المكان" }; });
+    /* the opening: real photographs of the mosaic itself, filling the screen (upright crops on phones) */
+    var slides = [["pool", "زخرفة موزاييك لأرضية حمام سباحة"], ["peacock", "تفصيلة من لوحة الطاووسين"], ["sunset", "تفصيلة من لوحة الغروب"], ["greatwave", "جدارية الموجة"]]
+      .map(function (x) { return { src: "img/real-" + x[0] + (small ? "-P" : "-L") + ".webp", alt: x[1] }; });
     if (!slides.length) return;
     img.alt = slides[0].alt;
     /* without motion the first picture stays, still */
@@ -297,7 +297,7 @@
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "hero__pause"; btn.setAttribute("aria-label", "أوقف تبديل الصور"); btn.innerHTML = ICO_PAUSE;
     frame.appendChild(btn);
     var cur = 0, paused = false, vis = true, busy = false, timer = null;
-    function schedule() { clearTimeout(timer); timer = setTimeout(next, 3000); }
+    function schedule() { clearTimeout(timer); timer = setTimeout(next, 4500); }
     function next(force) {
       if (busy || held) return;
       if (!force && (paused || !vis || document.hidden || home.hidden)) { schedule(); return; }
@@ -563,7 +563,7 @@
     var on = work.querySelector(".gal__f [aria-current]"), box = on.parentNode;
     var d = on.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollLeft += d.left + d.width / 2 - b.left - b.width / 2;
   }
-  document.querySelectorAll("[data-count]").forEach(function (e) { e.textContent = D.works.filter(function (x) { return x.cat === e.getAttribute("data-count"); }).length; });
+  document.querySelectorAll("[data-count]").forEach(function (e) { e.textContent = D.works.filter(function (x) { return !e.getAttribute("data-count") || x.cat === e.getAttribute("data-count"); }).length; });
   (function () {
     var m = document.getElementById("menu");
     document.getElementById("menu-open").onclick = function () { m.showModal(); };

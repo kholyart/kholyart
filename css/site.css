@@ -643,3 +643,45 @@ html[dir="ltr"] .menu__top > .top__brand{order:0}
   .sibs .gal__g{grid-template-columns:1fr 1fr}.sibs .wk:nth-child(3){display:none}
 }
 @media (max-width:40rem){.wk-side .btn--photo{display:none}}
+
+/* ---------- the mosaic fills the screen; words sit on a white card over its edge ---------- */
+:root{--w:clamp(75rem,60vw,112rem)}
+@media (min-width:40.01rem){
+  .top{inline-size:min(100% - 2.5rem,var(--w));margin-inline:auto;margin-block-start:.75rem;inset-block-start:.75rem;border:0;box-shadow:0 .5rem 1.75rem rgba(51,64,81,.12)}
+  .top__in{padding-inline:1.25rem}
+  #view-home{margin-block-start:-5.25rem}
+}
+#view-home .hero__media,#view-home .hero__frame{max-inline-size:none;inline-size:100%}
+#view-home .hero__media img{object-position:50% 50%;aspect-ratio:auto;block-size:calc(100svh - 3.5rem);min-block-size:32rem;max-block-size:none}
+#view-home .hero__text{display:block;max-inline-size:var(--w);margin:-11rem auto 0;padding:0 var(--gut);position:relative;z-index:5;box-sizing:border-box;pointer-events:none}
+.hero__card{pointer-events:auto;background:#fff;inline-size:min(100%,38rem);box-sizing:border-box;padding:clamp(1.5rem,2.6vw,2.75rem);display:grid;gap:1rem;box-shadow:0 1.25rem 3rem rgba(51,64,81,.14)}
+html[dir] #view-home .hero .claim{font-size:clamp(2rem,1.4rem + 1.7vw,3rem);max-inline-size:none;text-wrap:balance}
+#view-home .hero__pause{inset-block:auto 1rem}
+.mband__f{overflow:hidden;background:var(--band)}
+.mband__f img{display:block;inline-size:100%;block-size:clamp(18rem,62svh,46rem);object-fit:cover}
+.mband__in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem clamp(2rem,5vw,5rem);align-items:start}
+.mband__in > .title{background:#fff;margin-block-start:-5.5rem;padding:clamp(1.75rem,3vw,3rem);position:relative;box-shadow:0 1.25rem 3rem rgba(51,64,81,.14)}
+.mband__in > div{padding-block-start:1.75rem}
+.mband{padding-block-end:clamp(1.5rem,4vw,3rem)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.9fr);gap:2rem clamp(2rem,4vw,4rem);align-items:start}
+.side .hd{margin:0;position:sticky;inset-block-start:7rem}
+.cats{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,2.5vw,2.25rem) clamp(1rem,1.6vw,1.75rem)}
+.cats li{border:0}
+.cats a{display:grid;grid-template-columns:1fr auto;gap:.75rem 1rem;padding:0;align-items:baseline;overflow:visible}
+.cats img{grid-column:1/-1;aspect-ratio:4/5;block-size:auto}
+.cat__t{font-size:1.25rem}
+.cats a.cats__all{block-size:auto;aspect-ratio:4/5;border:1px solid var(--line);grid-template-columns:1fr;align-content:space-between;padding:1.25rem;box-sizing:border-box;background:url(../brand/mark-white.svg) center/45% no-repeat}
+@media (hover:hover){.cats a{overflow:clip;overflow-clip-margin:0}}
+@media (max-width:60rem){.side{grid-template-columns:1fr}.side .hd{position:static}}
+@media (max-width:40rem){
+  #view-home .hero__media img{block-size:66svh;min-block-size:24rem}
+  #view-home .hero__text{margin-block-start:-3.5rem}
+  .cats{grid-template-columns:1fr 1fr}.cat__t{font-size:1.0625rem}
+  .mband__in{grid-template-columns:1fr;gap:0}.mband__in > .title{margin-block-start:-3rem}.mband__in > div{padding-block-start:1.25rem}
+}
+/* the close-up drifts slowly while you pass it */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .mband__f img{animation:drift linear both;animation-timeline:view()}
+  @keyframes drift{from{transform:scale(1.18) translateY(-3%)}to{transform:scale(1.02) translateY(3%)}}
+}}
+@media (min-width:40.01rem){.top{position:relative;z-index:20;inset:auto}}
