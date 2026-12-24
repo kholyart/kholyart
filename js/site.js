@@ -294,9 +294,9 @@
     var img = frame.querySelector("img"), small = window.matchMedia("(max-width:40rem)").matches;
     /* the opening pictures are five works (upright versions on phones); the artist's sentence is the page title above them */
     /* wide pictures prepared for the full-width opening; a work without one keeps its first picture */
-    var WIDE = { peacock: "img/hero-peacock-L.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/hero-pool-L-v2.webp", bluepeacock: "img/hero-bluepeacock-L.webp", calligraphy: "img/hero-calligraphy-L.webp" }, TALL = { peacock: "img/hero-peacock-P.webp", greatwave: "img/hero-greatwave-P.webp", pool: "img/hero-pool-P-v2.webp", bluepeacock: "img/hero-bluepeacock-P.webp", calligraphy: "img/hero-calligraphy-P.webp" };
+    var WIDE = { peacock: "img/hero-peacock-L-v5.webp", greatwave: "img/hero-greatwave-L.webp", pool: "img/hero-pool-L-v2.webp", bluepeacock: "img/hero-bluepeacock-L.webp", calligraphy: "img/hero-calligraphy-L.webp" }, TALL = { peacock: "img/hero-peacock-P-v3.webp", greatwave: "img/hero-greatwave-P.webp", pool: "img/hero-pool-P-v2.webp", bluepeacock: "img/hero-bluepeacock-P.webp", calligraphy: "img/hero-calligraphy-P.webp" };
     var slides = ["peacock", "greatwave", "pool", "bluepeacock", "calligraphy"].map(function (id) { return D.works.filter(function (x) { return x.id === id; })[0]; })
-      .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, alt: w.title + "، تصوّر في المكان" }; });
+      .filter(Boolean).map(function (w) { return { src: small ? TALL[w.id] || w.tall || w.images[0].src : WIDE[w.id] || w.images[0].src, alt: w.title + (small && w.id === "peacock" ? "، تفصيلة من العمل نفسه" : "، تصوّر في المكان") }; });
     if (!slides.length) return;
     img.alt = slides[0].alt;
     /* without motion the first picture stays, still */
