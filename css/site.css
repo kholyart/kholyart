@@ -599,7 +599,7 @@ html[dir="rtl"] .menu__top{flex-direction:row-reverse}
 @media (max-width:40rem){.call__btns{inline-size:100%;display:grid}.call__btns .btn{inline-size:100%}}
 
 /* nothing of the panel is cut: frames follow the pictures */
-html[dir="rtl"] #view-home .hero .claim{max-inline-size:7.6em;text-wrap:wrap}
+html[dir="rtl"] #view-home .hero .claim{max-inline-size:5.1em;text-wrap:wrap}
 #view-home .hero__media img{object-position:50% 22%}
 .pc--a .pc__f{aspect-ratio:3/2}
 .pc--b .pc__f,.pc--c .pc__f{aspect-ratio:2/3}
