@@ -643,3 +643,11 @@ html[dir="ltr"] .menu__top > .top__brand{order:0}
   .sibs .gal__g{grid-template-columns:1fr 1fr}.sibs .wk:nth-child(3){display:none}
 }
 @media (max-width:40rem){.wk-side .btn--photo{display:none}}
+
+/* arrows on the opening picture */
+.hero__arrow{position:absolute;z-index:4;inset-block-start:calc(50% - 1.5rem);inline-size:3rem;block-size:3rem;padding:0;border:0;background:rgba(255,255,255,.92);color:#334051;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.hero__arrow svg{inline-size:1.5rem;block-size:1.5rem}
+.hero__arrow--prev{inset-inline-start:clamp(.75rem,2vw,2rem)}.hero__arrow--next{inset-inline-end:clamp(.75rem,2vw,2rem)}
+html[dir="ltr"] .hero__arrow--prev svg,html[dir="rtl"] .hero__arrow--next svg{transform:scaleX(-1)}
+.hero__arrow:active{transform:scale(.97)}
+@media (hover:hover){.hero__arrow:hover{background:#334051;color:#fff}}

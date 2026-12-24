@@ -298,15 +298,22 @@
     frame.appendChild(btn);
     var cur = 0, paused = false, vis = true, busy = false, timer = null;
     function schedule() { clearTimeout(timer); timer = setTimeout(next, 3000); }
-    function next(force) {
+    function next(force, step) {
       if (busy || held) return;
       if (!force && (paused || !vis || document.hidden || home.hidden)) { schedule(); return; }
-      var n = (cur + 1) % slides.length; busy = true;
+      var n = (cur + (step || 1) + slides.length) % slides.length; busy = true;
       var sw = window.KM3D && window.KM3D.ok ? window.KM3D.swap : tileSwap;
       sw(frame, img, slides[n].src, window.KM3D && window.KM3D.ok ? 1150 : 1000, n + 3 * ((Math.random() * 1000) | 0), function () {
         cur = n; busy = false; img.alt = slides[n].alt; schedule(); warm(n + 1);
       });
     }
+    /* arrows on both sides: the one on the reading side goes back, the other goes on */
+    [["prev", -1, "الصورة السابقة"], ["next", 1, "الصورة التالية"]].forEach(function (a) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "hero__arrow hero__arrow--" + a[0]; b.setAttribute("aria-label", a[2]);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>';
+      b.addEventListener("click", function () { if (busy) return; clearTimeout(timer); next(true, a[1]); });
+      frame.appendChild(b);
+    });
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.35 }).observe(frame);
     /* tap the picture: next one now. press and hold: it stays until you let go */
     var holdT = null, held = false, downAt = 0;
