@@ -583,6 +583,7 @@ html[dir="rtl"] .menu__top{flex-direction:row-reverse}
 .gal__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,3.5vw,3rem) clamp(1rem,2vw,1.75rem)}
 .gal .wk{inline-size:auto;align-content:start}
 .gal .wk img{transition:transform .5s cubic-bezier(.32,.72,0,1)}
+@media (min-width:80rem){.gal .gal__g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:56rem){.gal__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:40rem){.gal__g{gap:1.5rem .75rem}.gal .wk__t{font-size:1rem}.gal__f{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}}
 
@@ -655,3 +656,10 @@ html[dir="ltr"] .hero__arrow--prev svg,html[dir="rtl"] .hero__arrow--next svg{tr
 .hero__arrow:focus-visible,.hero__arrow:active{opacity:1}
 @media (hover:hover){.hero__arrow:hover{opacity:1}}
 @media (hover:none){.hero__arrow{opacity:.55}}
+
+/* a finished piece photographed as it is: shown whole, never cropped */
+.hero__media--whole .hero__frame{display:grid;place-items:center;aspect-ratio:auto;block-size:auto;max-block-size:none;background:var(--band)}
+.hero__media--whole picture{display:contents}
+.hero__media--whole .hero__frame img{inline-size:auto;block-size:auto;max-inline-size:100%;max-block-size:min(86vh,58rem);object-fit:contain;aspect-ratio:auto}
+@media (max-width:22rem){.top__act{gap:.375rem}.top__act .btn{padding-inline:.625rem}}
+@media (max-width:22rem){.top__in{padding-inline:.75rem;gap:.5rem}}
