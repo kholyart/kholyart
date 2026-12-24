@@ -651,3 +651,7 @@ html[dir="ltr"] .menu__top > .top__brand{order:0}
 html[dir="ltr"] .hero__arrow--prev svg,html[dir="rtl"] .hero__arrow--next svg{transform:scaleX(-1)}
 .hero__arrow:active{transform:scale(.97)}
 @media (hover:hover){.hero__arrow:hover{background:#334051;color:#fff}}
+.hero__arrow{opacity:.35;transition:opacity .25s ease,background .15s,color .15s}
+.hero__arrow:focus-visible,.hero__arrow:active{opacity:1}
+@media (hover:hover){.hero__arrow:hover{opacity:1}}
+@media (hover:none){.hero__arrow{opacity:.55}}
